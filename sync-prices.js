@@ -8,6 +8,9 @@ const LOCATION_GUID = process.env.TOAST_PRICE_SYNC_LOCATION_GUID?.trim() || "";
 const PUBLISH_AFTER_SYNC = ["1", "true", "yes"].includes(
   String(process.env.TOAST_PRICE_SYNC_PUBLISH || "").trim().toLowerCase()
 );
+const FORCE_PUBLISH = ["1", "true", "yes"].includes(
+  String(process.env.TOAST_PRICE_SYNC_FORCE_PUBLISH || "").trim().toLowerCase()
+);
 
 function readRequiredEnv(name) {
   const value = process.env[name]?.trim();
@@ -159,13 +162,24 @@ async function main() {
     process.exit(1);
   }
 
-  if (!PUBLISH_AFTER_SYNC || dryRun) {
+  if (dryRun) {
     return;
   }
 
-  if (updatedCount === 0) {
-    console.log("\nNo price changes applied; skipping publish.");
+  const publishAfterUpdate = PUBLISH_AFTER_SYNC && updatedCount > 0;
+  const forcePublish = FORCE_PUBLISH && !publishAfterUpdate;
+
+  if (!publishAfterUpdate && !forcePublish) {
+    if (updatedCount === 0) {
+      console.log("\nNo price changes applied; skipping publish.");
+    }
     return;
+  }
+
+  if (forcePublish) {
+    console.log(
+      "\nForce publish requested via manual dispatch; publishing staged changes without a price update."
+    );
   }
 
   if (!LOCATION_GUID) {
