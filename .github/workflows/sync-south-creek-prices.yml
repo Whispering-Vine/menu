@@ -2,6 +2,12 @@ name: Sync South Creek Toast Prices
 
 on:
   workflow_dispatch:
+    inputs:
+      force_publish:
+        description: "Publish staged South Creek Toast changes even when no prices update"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "30 11 * * 0"
 
@@ -25,3 +31,4 @@ jobs:
           TOAST_PRICE_SYNC_LOCATION: South Creek
           TOAST_PRICE_SYNC_LOCATION_GUID: ae72c70c-b39a-4292-b669-2b9555797bd5
           TOAST_PRICE_SYNC_PUBLISH: "1"
+          TOAST_PRICE_SYNC_FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force_publish || '' }}
