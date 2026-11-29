@@ -82,8 +82,49 @@ function summarizeResult(payload) {
   return { failedCount: failed.length, updatedCount: updated.length };
 }
 
+const METADATA_POST_READ_DELAY_MS = Number.isFinite(Number(process.env.TOAST_PRICE_SYNC_METADATA_DELAY_MS))
+  && process.env.TOAST_PRICE_SYNC_METADATA_DELAY_MS !== undefined
+  ? Number(process.env.TOAST_PRICE_SYNC_METADATA_DELAY_MS)
+  : 30000;
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})$/;
+
+// Supporting evidence only. One read, no retry, never throws. Logs only a
+// validated timestamp or a short reason, never any other response content.
+async function readMenuPublishMetadata(adminBaseUrl, headers) {
+  try {
+    const url = new URL("/api/toast/menu/publish-metadata", adminBaseUrl);
+    url.searchParams.set("locationGuid", LOCATION_GUID);
+    const response = await fetch(url, { headers });
+    if (!response.ok) {
+      return { ok: false, reason: `HTTP ${response.status}` };
+    }
+    const body = await response.json().catch(() => null);
+    const value = body && typeof body.lastUpdated === "string" ? body.lastUpdated : "";
+    if (!ISO_TIMESTAMP.test(value) || Number.isNaN(Date.parse(value))) {
+      return { ok: false, reason: "lastUpdated missing or not a timestamp" };
+    }
+    return { ok: true, lastUpdated: value };
+  } catch {
+    return { ok: false, reason: "read error" };
+  }
+}
+
+function describeMetadataEvidence(before, after) {
+  if (!before.ok || !after.ok) {
+    return `Toast menu publication time: could not compare (before: ${
+      before.ok ? "ok" : before.reason
+    }, after: ${after.ok ? "ok" : after.reason}). No evidence either way.`;
+  }
+  if (Date.parse(after.lastUpdated) > Date.parse(before.lastUpdated)) {
+    return `Toast menu publication time advanced (${before.lastUpdated} -> ${after.lastUpdated}). A menu publication was observed after our call; this does not prove our request caused it.`;
+  }
+  return `Toast menu publication time unchanged (${after.lastUpdated}). This does not prove a publish failed (a publish with no menu changes leaves it unchanged) or succeeded.`;
+}
+
 async function publishChanges(adminBaseUrl, headers) {
   console.log(`\nPublishing ${LOCATION_LABEL} Toast config changes...`);
+
+  const metadataBefore = await readMenuPublishMetadata(adminBaseUrl, headers);
 
   const response = await fetch(new URL("/api/toast/publish", adminBaseUrl), {
     method: "POST",
@@ -102,6 +143,12 @@ async function publishChanges(adminBaseUrl, headers) {
   console.log(`Publish failed: ${failed.length}`);
   console.log(`Publish skipped: ${skipped.length}`);
   console.log(`Publish unconfirmed: ${unconfirmed.length}`);
+
+  // Supporting evidence only: it never changes the publish classification or
+  // exit code below, and the publish is never retried.
+  await new Promise((resolve) => setTimeout(resolve, METADATA_POST_READ_DELAY_MS));
+  const metadataAfter = await readMenuPublishMetadata(adminBaseUrl, headers);
+  console.log(describeMetadataEvidence(metadataBefore, metadataAfter));
 
   [...published, ...failed, ...skipped].forEach((result) => {
     console.log(
