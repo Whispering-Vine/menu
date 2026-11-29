@@ -95,11 +95,13 @@ async function publishChanges(adminBaseUrl, headers) {
   const published = Array.isArray(payload.published) ? payload.published : [];
   const failed = Array.isArray(payload.failed) ? payload.failed : [];
   const skipped = Array.isArray(payload.skipped) ? payload.skipped : [];
+  const unconfirmed = Array.isArray(payload.unconfirmed) ? payload.unconfirmed : [];
 
   console.log(`Toast publish complete (${LOCATION_LABEL}).`);
   console.log(`Published: ${published.length}`);
   console.log(`Publish failed: ${failed.length}`);
   console.log(`Publish skipped: ${skipped.length}`);
+  console.log(`Publish unconfirmed: ${unconfirmed.length}`);
 
   [...published, ...failed, ...skipped].forEach((result) => {
     console.log(
@@ -112,6 +114,21 @@ async function publishChanges(adminBaseUrl, headers) {
     if (payload.error) {
       console.error(payload.error);
     }
+    process.exit(1);
+  }
+
+  if (unconfirmed.length > 0) {
+    // The publish request was sent but Toast's response did not confirm it.
+    // Never log the raw response (it may carry sensitive data) and never retry
+    // automatically: verify the Toast config changes page by hand.
+    unconfirmed.forEach((result) => {
+      console.error(
+        `- ${result.restaurantName ?? LOCATION_LABEL}: publish outcome UNCONFIRMED (Toast response did not confirm success).`
+      );
+    });
+    console.error(
+      "\nToast publish outcome is unconfirmed. Not retrying. Check the Toast config changes page for this location before assuming prices are live."
+    );
     process.exit(1);
   }
 
