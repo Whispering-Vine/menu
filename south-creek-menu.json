@@ -659,9 +659,9 @@
                 "glassPrice": 17.75
               },
               {
-                "wine": "Saint Cosme “Les Deux Albion”",
-                "region": "Cote du Rhône, France",
-                "varietal": "Grenache Syrah blend",
+                "wine": "Red Schooner",
+                "region": "Argentina",
+                "varietal": "Malbec",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "38d9c5af-13fe-42d5-a548-a0e8ef432d95",
@@ -1040,8 +1040,8 @@
         "image": "images/beer.svg",
         "promo": {
           "title": "Friday - Bottled Import Beers $2 4PM-Close",
-          "subtext": "Limited Availability",
-          "hidden": true
+          "hidden": true,
+          "subtext": "Limited Availability"
         },
         "title": "Beers",
         "snacks": {
@@ -1061,8 +1061,8 @@
               }
             },
             {
-              "name": "Charcuterie Board",
-              "price": 15,
+              "name": "Premium Charcuterie Board",
+              "price": 28,
               "toastLink": {
                 "id": "bda8875f-9610-4f17-bab7-c7dbb11956c6",
                 "name": "Cheese Plate",
