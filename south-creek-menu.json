@@ -306,11 +306,27 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 14.75
+            "flightPrice": 15.75
           },
           {
             "name": "White Variety Flight",
             "items": [
+              {
+                "wine": "Potzinger",
+                "region": "Austria",
+                "varietal": "Pinot Blanc",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "1a7ad69a-67a5-4214-977f-2120807281fd",
+                  "name": "FH WV 2",
+                  "price": 9.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
+                "glassPrice": 11.75
+              },
               {
                 "wine": "La Cana",
                 "region": "Spain",
@@ -342,22 +358,6 @@
                   "multiLocationId": null
                 },
                 "glassPrice": 10.75
-              },
-              {
-                "wine": "Martinelli",
-                "region": "Sonoma Coast",
-                "varietal": "Rose of Pinot",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "1a7ad69a-67a5-4214-977f-2120807281fd",
-                  "name": "FH WV 2",
-                  "price": 9.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 13.75
               }
             ],
             "toastLink": {
@@ -369,7 +369,7 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 12.75
+            "flightPrice": 11.75
           },
           {
             "name": "Chardonnay Flight",
@@ -564,9 +564,25 @@
             "name": "Red Blend Flight",
             "items": [
               {
-                "wine": "Ridge Three Valleys",
-                "region": "California",
-                "varietal": "Zin-Based",
+                "wine": "Eschol  by Trefethen",
+                "region": "Napa/Sonoma",
+                "varietal": "Cab Sauv-based",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "4455eed5-1fc8-4525-a493-8997935021dc",
+                  "name": "FH RB 2",
+                  "price": 18.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
+                "glassPrice": 11.75
+              },
+              {
+                "wine": "Apurture",
+                "region": "Sonoma",
+                "varietal": "Malbec-cab-merlot",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "f9d5aa06-8849-4f84-900a-55721415ce19",
@@ -577,7 +593,7 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 14.75
+                "glassPrice": 19.75
               },
               {
                 "wine": "Andronicus",
@@ -594,22 +610,6 @@
                   "multiLocationId": null
                 },
                 "glassPrice": 15.75
-              },
-              {
-                "wine": "Eschol  by Trefethen",
-                "region": "Napa/Sonoma",
-                "varietal": "Cab Sauv-based",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "4455eed5-1fc8-4525-a493-8997935021dc",
-                  "name": "FH RB 2",
-                  "price": 18.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 11.75
               }
             ],
             "toastLink": {
@@ -621,13 +621,13 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 14.75
+            "flightPrice": 15.75
           },
           {
             "name": " International Red Flight",
             "items": [
               {
-                "wine": "Albert Bichot Secret ",
+                "wine": "Albert Bichot Bourgogne",
                 "region": "Burgundy, France",
                 "varietal": "Pinot Noir",
                 "glassSize": "8oz",
@@ -640,7 +640,7 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 19.75
+                "glassPrice": 13.75
               },
               {
                 "wine": "GD Vajra ",
@@ -684,7 +684,7 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 16.75
+            "flightPrice": 14.75
           },
           {
             "name": "Cabernet Sauvignon Flight",
@@ -924,9 +924,9 @@
         "id": "beers",
         "draft": [
           {
-            "beer": "Scrimshaw Pilsner",
-            "price": 6.25,
-            "brewery": "North Coast",
+            "beer": "Lager",
+            "price": 5.25,
+            "brewery": "Pacifico",
             "toastLink": {
               "id": "e2e0cdb2-c00b-4bdc-b241-f30f3d0c02f0",
               "name": "Scrimshaw Pils",
@@ -953,7 +953,7 @@
           },
           {
             "beer": "IPA",
-            "local": true,
+            "local": false,
             "price": 7.25,
             "brewery": "Revision",
             "toastLink": {
@@ -1087,7 +1087,11 @@
             },
             {
               "name": "San Carlo Truffle Potato Chips",
-              "price": 0
+              "price": 3
+            },
+            {
+              "name": "Pub Mix",
+              "price": 2
             }
           ],
           "title": "Snacks"
