@@ -361,6 +361,12 @@
         // Helper to mimic the elegant formatting of ingredients shown in the inspiration
         const formatIngredients = (str) => str ? str.replace(/ \| /g, ', ') : '';
 
+        function menuText(value) {
+            const span = document.createElement("span");
+            span.textContent = String(value ?? "");
+            return span.innerHTML;
+        }
+
         async function loadMenu() {
             let menuUrl = './south-creek-menu.json';
 
@@ -453,6 +459,8 @@
                     </div>
                 `);
                     } else if (p.id === 'beers') {
+                        const promo = p.promo;
+                        const showPromo = promo && typeof promo === "object" && !Array.isArray(promo) && promo.hidden !== true;
                         renderPage(`
                     <div class="double-dotted-box" style="margin-top: 5px;">
                         <div class="double-dotted-inner">
@@ -486,10 +494,12 @@
                         ° denotes local brewery
                     </div>
 
-                    <div class="bottles-box" style="margin-top: 5px; margin-bottom: 20px;">
-                        <div style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: 8px; font-weight: 600; margin-bottom: 4px;">${p.promo.title.toUpperCase()}</div>
-                        <div style="text-align: center; font-size: 10px; font-style: italic; color: var(--ink-light);">${p.promo.subtext}</div>
-                    </div>
+                    ${showPromo ? `
+                        <div class="bottles-box friday-deal" style="margin-top: 5px; margin-bottom: 20px;">
+                            <div style="text-align: center; font-family: 'Montserrat', sans-serif; font-size: 8px; font-weight: 600; margin-bottom: 4px;">${menuText(String(promo.title ?? "").toUpperCase())}</div>
+                            <div style="text-align: center; font-size: 10px; font-style: italic; color: var(--ink-light);">${menuText(promo.subtext)}</div>
+                        </div>
+                    ` : ''}
 
                     <div class="two-column">
                         <div>

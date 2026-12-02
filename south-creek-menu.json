@@ -1040,7 +1040,8 @@
         "image": "images/beer.svg",
         "promo": {
           "title": "Friday - Bottled Import Beers $2 4PM-Close",
-          "subtext": "Limited Availability"
+          "subtext": "Limited Availability",
+          "hidden": true
         },
         "title": "Beers",
         "snacks": {
