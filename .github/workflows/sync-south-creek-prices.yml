@@ -3,6 +3,11 @@ name: Sync South Creek Toast Prices
 on:
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: "Preview Toast changes for the currently published menu"
+        required: false
+        type: boolean
+        default: false
       force_publish:
         description: "Publish staged South Creek Toast changes even when no prices update"
         required: false
@@ -11,9 +16,15 @@ on:
   schedule:
     - cron: "30 11 * * 0"
 
+permissions:
+  contents: read
+
 jobs:
   sync_prices:
     runs-on: ubuntu-latest
+    concurrency:
+      group: toast-menu-sync-ae72c70c-b39a-4292-b669-2b9555797bd5
+      cancel-in-progress: false
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -27,8 +38,9 @@ jobs:
         run: node sync-prices.js
         env:
           STACK_AUTH_API_KEY: ${{ secrets.STACK_AUTH_API_KEY }}
-          TOAST_PRICE_SYNC_ENDPOINT_PATH: /api/toast/menu/south-creek-linked-prices
           TOAST_PRICE_SYNC_LOCATION: South Creek
           TOAST_PRICE_SYNC_LOCATION_GUID: ae72c70c-b39a-4292-b669-2b9555797bd5
+          TOAST_PRICE_SYNC_USE_PUBLISHED_MENU: "1"
+          TOAST_PRICE_SYNC_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '' }}
           TOAST_PRICE_SYNC_PUBLISH: "1"
           TOAST_PRICE_SYNC_FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.force_publish || '' }}

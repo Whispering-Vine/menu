@@ -8,6 +8,12 @@ Requires Node 22.17+. Run `npm ci`, `npm run generate`, then `npm test`. On macO
 
 Pushes to `main`, manual runs, and the Sunday schedule generate and validate six letter pages, commit `menu.pdf`, then publish the exact validated JSON/PDF/assets to GitHub Pages at https://menu.wvwine.co. Overflow fails the build. Pull requests generate and validate without publishing. A generation failure cannot deploy a mismatched JSON/PDF pair. There is one publishing workflow; the old Webflow scraper and independent deploy jobs have been replaced.
 
+## Toast publishing
+
+After a successful website publish from `main`, the workflow syncs and publishes changed linked items for Fourth Street and South Creek. It uses the exact public menu revision. A linked item name or POS label that followed the previous menu name follows the new one. Toast keeps custom names and labels.
+
+The weekly Toast jobs reconcile the live website menus. Use `dry_run` on either manual Toast workflow to preview changes. A failed or unconfirmed Toast publish is visible in the job log and needs review in Toast before another publish attempt.
+
 ## Editing and design
 
 Edit menu content/flags/order in `menu.json` or save from the Fourth Street admin. The current storage categories and Toast metadata remain intact; food `print_section` determines print placement. `featured` controls the premium flight and cocktail; `featured_offer` identifies the burger-and-bottle offer with its own bottle/price rows. Legacy special-flight `hidden: true` means shown.

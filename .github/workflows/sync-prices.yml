@@ -2,12 +2,24 @@ name: Sync Fourth Street Toast Prices
 
 on:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview Toast changes for the currently published menu"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "0 11 * * 0"
+
+permissions:
+  contents: read
 
 jobs:
   sync_prices:
     runs-on: ubuntu-latest
+    concurrency:
+      group: toast-menu-sync-40e0ade6-a5d8-4041-bca5-40f8604d3a49
+      cancel-in-progress: false
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -22,4 +34,6 @@ jobs:
         env:
           STACK_AUTH_API_KEY: ${{ secrets.STACK_AUTH_API_KEY }}
           TOAST_PRICE_SYNC_LOCATION_GUID: 40e0ade6-a5d8-4041-bca5-40f8604d3a49
+          TOAST_PRICE_SYNC_USE_PUBLISHED_MENU: "1"
+          TOAST_PRICE_SYNC_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || '' }}
           TOAST_PRICE_SYNC_PUBLISH: "1"

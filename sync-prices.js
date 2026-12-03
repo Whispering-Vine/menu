@@ -12,6 +12,20 @@ const FORCE_PUBLISH = ["1", "true", "yes"].includes(
   String(process.env.TOAST_PRICE_SYNC_FORCE_PUBLISH || "").trim().toLowerCase()
 );
 
+const PUBLISHED_MENU_REF = process.env.TOAST_PRICE_SYNC_PUBLISHED_REF?.trim();
+const USE_PUBLISHED_MENU = PUBLISHED_MENU_REF || process.env.TOAST_PRICE_SYNC_USE_PUBLISHED_MENU === "1";
+const PUBLISHED_CHANGES_ONLY = process.env.TOAST_PRICE_SYNC_PUBLISHED_CHANGES_ONLY === "1";
+
+function describeItemUpdate(item) {
+  return [
+    item.currentPrice !== item.nextPrice
+      ? `$${Number(item.currentPrice).toFixed(2)} → $${Number(item.nextPrice).toFixed(2)}`
+      : null,
+    item.nextName ? `name → ${item.nextName}` : null,
+    item.nextPosName ? `POS label → ${item.nextPosName}` : null,
+  ].filter(Boolean).join(", ");
+}
+
 function readRequiredEnv(name) {
   const value = process.env[name]?.trim();
   if (value) {
@@ -44,7 +58,7 @@ function summarizeResult(payload) {
   const updated = Array.isArray(payload.updated) ? payload.updated : [];
   const skipped = Array.isArray(payload.skipped) ? payload.skipped : [];
 
-  console.log(`${LOCATION_LABEL} Toast price sync complete.`);
+  console.log(`${LOCATION_LABEL} Toast menu sync complete.`);
   console.log(`Applied: ${payload.applied === true}`);
   console.log(`Dry run: ${payload.dryRun === true}`);
   console.log(`Linked prices: ${payload.linkedPriceCount ?? payload.itemCount ?? 0}`);
@@ -58,7 +72,7 @@ function summarizeResult(payload) {
     console.log("\nUpdated items:");
     updated.forEach((item) => {
       console.log(
-        `- ${item.name}: $${Number(item.currentPrice).toFixed(2)} -> $${Number(item.nextPrice).toFixed(2)}`
+        `- ${item.name}: ${describeItemUpdate(item)}`
       );
     });
   }
@@ -67,7 +81,7 @@ function summarizeResult(payload) {
     console.log("\nWould update items:");
     wouldUpdate.forEach((item) => {
       console.log(
-        `- ${item.name}: $${Number(item.currentPrice).toFixed(2)} -> $${Number(item.nextPrice).toFixed(2)}`
+        `- ${item.name}: ${describeItemUpdate(item)}`
       );
     });
   }
@@ -77,6 +91,10 @@ function summarizeResult(payload) {
     failed.forEach((item) => {
       console.log(`- ${item.name}: ${item.status}${item.error ? ` (${item.error})` : ""}`);
     });
+  }
+
+  for (const item of payload.results ?? []) {
+    if (item.preservedAlias) console.log(`- Preserved Toast name: ${item.preservedAlias}`);
   }
 
   return { failedCount: failed.length, updatedCount: updated.length };
@@ -179,8 +197,8 @@ async function publishChanges(adminBaseUrl, headers) {
     process.exit(1);
   }
 
-  if (failed.length > 0 || skipped.length > 0) {
-    console.error("\nToast publish reported failed or skipped locations.");
+  if (failed.length > 0 || skipped.length > 0 || published.length !== 1 || published[0].locationGuid !== LOCATION_GUID) {
+    console.error("\nToast did not confirm publication for the requested location.");
     process.exit(1);
   }
 }
@@ -191,7 +209,11 @@ async function main() {
   const dryRun = ["1", "true", "yes"].includes(
     String(process.env.TOAST_PRICE_SYNC_DRY_RUN || "").trim().toLowerCase()
   );
-  const endpoint = new URL(ENDPOINT_PATH, adminBaseUrl);
+  const endpoint = new URL(USE_PUBLISHED_MENU ? "/api/toast/menu/published-sync" : ENDPOINT_PATH, adminBaseUrl);
+  if (USE_PUBLISHED_MENU) {
+    if (!LOCATION_GUID) throw new Error("TOAST_PRICE_SYNC_LOCATION_GUID is required for published menus.");
+    endpoint.searchParams.set("locationGuid", LOCATION_GUID);
+  }
   const authHeaders = {
     Accept: "application/json",
     Authorization: `Bearer ${stackApiKey}`,
@@ -200,19 +222,22 @@ async function main() {
     "x-stack-api-key": stackApiKey,
   };
 
-  if (!dryRun) {
+  if (!dryRun && !USE_PUBLISHED_MENU) {
     endpoint.searchParams.set("apply", "1");
   }
 
   const response = await fetch(endpoint, {
     method: "POST",
     headers: authHeaders,
-    body: JSON.stringify({ apply: !dryRun }),
+    body: JSON.stringify({
+      apply: !dryRun,
+      ...(USE_PUBLISHED_MENU ? {
+        publishedMenu: { ref: PUBLISHED_MENU_REF, changedOnly: PUBLISHED_CHANGES_ONLY },
+      } : {}),
+    }),
   });
 
   const payload = await readJsonResponse(response);
-  const { failedCount, updatedCount } = summarizeResult(payload);
-
   if (!response.ok) {
     console.error(`\nRequest failed with HTTP ${response.status}.`);
     if (payload.error) {
@@ -221,8 +246,23 @@ async function main() {
     process.exit(1);
   }
 
+  if (USE_PUBLISHED_MENU && (
+    !/^[0-9a-f]{40}$/i.test(payload.publishedMenuRef ?? "") ||
+    (PUBLISHED_MENU_REF && payload.publishedMenuRef !== PUBLISHED_MENU_REF)
+  )) {
+    throw new Error("Vine Admin did not confirm the requested published menu revision.");
+  }
+  if (payload.unchanged === true) {
+    console.log(`${LOCATION_LABEL} menu content did not change.`);
+    return;
+  }
+  if (payload.applied !== !dryRun) {
+    throw new Error("Vine Admin did not confirm the requested Toast sync mode.");
+  }
+
+  const { failedCount, updatedCount } = summarizeResult(payload);
   if (failedCount > 0) {
-    console.error("\nToast price sync reported failed items.");
+    console.error("\nToast menu sync reported failed items.");
     process.exit(1);
   }
 
@@ -230,12 +270,13 @@ async function main() {
     return;
   }
 
-  const publishAfterUpdate = PUBLISH_AFTER_SYNC && updatedCount > 0;
+  const hasStagedMenuChange = PUBLISHED_CHANGES_ONLY && payload.publishRequired === true;
+  const publishAfterUpdate = PUBLISH_AFTER_SYNC && (updatedCount > 0 || hasStagedMenuChange);
   const forcePublish = FORCE_PUBLISH && !publishAfterUpdate;
 
   if (!publishAfterUpdate && !forcePublish) {
     if (updatedCount === 0) {
-      console.log("\nNo price changes applied; skipping publish.");
+      console.log("\nNo Toast item changes applied.");
     }
     return;
   }
