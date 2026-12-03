@@ -270,7 +270,7 @@ async function main() {
     return;
   }
 
-  const hasStagedMenuChange = PUBLISHED_CHANGES_ONLY && payload.publishRequired === true;
+  const hasStagedMenuChange = PUBLISHED_MENU_REF && payload.publishRequired === true;
   const publishAfterUpdate = PUBLISH_AFTER_SYNC && (updatedCount > 0 || hasStagedMenuChange);
   const forcePublish = FORCE_PUBLISH && !publishAfterUpdate;
 

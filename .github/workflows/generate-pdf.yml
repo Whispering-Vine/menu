@@ -90,8 +90,10 @@ jobs:
       matrix:
         include:
           - location: Fourth Street
+            file: menu.json
             location_guid: 40e0ade6-a5d8-4041-bca5-40f8604d3a49
           - location: South Creek
+            file: south-creek-menu.json
             location_guid: ae72c70c-b39a-4292-b669-2b9555797bd5
     concurrency:
       group: toast-menu-sync-${{ matrix.location_guid }}
@@ -111,4 +113,5 @@ jobs:
           TOAST_PRICE_SYNC_LOCATION_GUID: ${{ matrix.location_guid }}
           TOAST_PRICE_SYNC_PUBLISH: '1'
           TOAST_PRICE_SYNC_PUBLISHED_REF: ${{ github.sha }}
-          TOAST_PRICE_SYNC_PUBLISHED_CHANGES_ONLY: '1'
+          # An explicit Vine Admin publish also reconciles this location if its public JSON is unchanged.
+          TOAST_PRICE_SYNC_PUBLISHED_CHANGES_ONLY: ${{ github.event.head_commit.message == format('Update {0}', matrix.file) && '0' || '1' }}

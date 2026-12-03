@@ -8,7 +8,7 @@ const run = promisify(execFile);
 const locationGuid = "ae72c70c-b39a-4292-b669-2b9555797bd5";
 const ref = "a".repeat(40);
 
-async function runSync({ dryRun = false, unchanged = false, unconfirmed = false, alreadyStaged = false } = {}) {
+async function runSync({ dryRun = false, unchanged = false, unconfirmed = false, alreadyStaged = false, explicitPublish = false } = {}) {
   const calls: Array<{ path: string; body: unknown }> = [];
   const server = createServer(async (request, response) => {
     const parts: Buffer[] = [];
@@ -40,7 +40,7 @@ async function runSync({ dryRun = false, unchanged = false, unconfirmed = false,
         TOAST_PRICE_SYNC_LOCATION: "South Creek",
         TOAST_PRICE_SYNC_LOCATION_GUID: locationGuid,
         TOAST_PRICE_SYNC_PUBLISHED_REF: ref,
-        TOAST_PRICE_SYNC_PUBLISHED_CHANGES_ONLY: "1",
+        TOAST_PRICE_SYNC_PUBLISHED_CHANGES_ONLY: explicitPublish ? "0" : "1",
         TOAST_PRICE_SYNC_PUBLISH: "1",
         TOAST_PRICE_SYNC_DRY_RUN: dryRun ? "1" : "0",
         TOAST_PRICE_SYNC_METADATA_DELAY_MS: "0",
@@ -79,5 +79,11 @@ test("an unconfirmed Toast publish fails the job without a second publish attemp
 
 test("publishing the website publishes a linked change that was already staged in Toast", async () => {
   const calls = await runSync({ alreadyStaged: true });
+  assert.equal(calls.filter(({ path }) => path === "/api/toast/publish").length, 1);
+});
+
+test("an explicit website republish sends the requested location through reconciliation", async () => {
+  const calls = await runSync({ alreadyStaged: true, explicitPublish: true });
+  assert.deepEqual(calls[0]?.body, { apply: true, publishedMenu: { ref, changedOnly: false } });
   assert.equal(calls.filter(({ path }) => path === "/api/toast/publish").length, 1);
 });
