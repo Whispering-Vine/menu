@@ -456,7 +456,7 @@
                 "locationName": "Whispering Vine Wine Co. - 4th Street",
                 "multiLocationId": "1600000002116149798"
               },
-              "description": "Certified Piedmontese, American Cheese, Lettuce, Tomato, Grilled Onion, Special Sauce, Fries ",
+              "description": "Certified Piedmontese, American Cheese, Lettuce, Tomato, Grilled Onion, Special Sauce, Fries",
               "gluten_free": false
             },
             {
@@ -796,7 +796,7 @@
                 "locationName": "Whispering Vine Wine Co. - 4th Street",
                 "multiLocationId": "1600000001860759542"
               },
-              "description": "Israeli Couscous Salad, Chardonnay Beurre Blanc, Broccolini ",
+              "description": "Israeli Couscous Salad, Chardonnay Beurre Blanc, Broccolini",
               "gluten_free": false,
               "print_section": "mains"
             },
@@ -983,9 +983,9 @@
               "name": "White Variety Flight",
               "items": [
                 {
-                  "name": "Courtier",
-                  "price": "6.75",
-                  "variety": "Sauvignon Blanc ",
+                  "name": "HALL",
+                  "price": "10.75",
+                  "variety": "Sauvignon Blanc",
                   "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
@@ -1064,10 +1064,10 @@
                   }
                 },
                 {
-                  "name": "Peju",
-                  "price": "14.75",
+                  "name": "Ferrari Carano Tre Terre",
+                  "price": "10.75",
                   "variety": "Chardonnay",
-                  "location": "Napa",
+                  "location": "Russian River",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "6c82215e-55b2-4f1e-afbd-0fa8aedbe62d",
@@ -1096,7 +1096,7 @@
                   }
                 }
               ],
-              "price": "13.75",
+              "price": "11.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1113,8 +1113,8 @@
               "name": "Cabernet Flight",
               "items": [
                 {
-                  "name": "Martin Ray",
-                  "price": "8.75",
+                  "name": "BACA",
+                  "price": "12.75",
                   "variety": "Cabernet",
                   "location": "Napa",
                   "glassSize": "8oz",
@@ -1275,10 +1275,10 @@
                   }
                 },
                 {
-                  "name": "Perrier Jouet",
-                  "price": "18.75",
-                  "variety": "Brut",
-                  "location": "Champagne, France",
+                  "name": "Roederer Estate",
+                  "price": "13.75",
+                  "variety": "Brut Rosé",
+                  "location": "Anderson Valley",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "cbf3b195-ea50-40e4-8530-d32d3dc419c8",
@@ -1291,7 +1291,7 @@
                   }
                 }
               ],
-              "price": "15.75",
+              "price": "13.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1311,7 +1311,7 @@
                   "name": "Aubaine \"Joie\"",
                   "price": "16.75",
                   "variety": "Pinot Noir",
-                  "location": "Willamette Valley, Oregon ",
+                  "location": "Willamette Valley, Oregon",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "7f1046f0-c6ab-4e76-9440-a1be3315f224",
@@ -1324,10 +1324,10 @@
                   }
                 },
                 {
-                  "name": "Bricoleur",
-                  "price": "19.75",
+                  "name": "WALT \"Blue Jay\"",
+                  "price": "14.75",
                   "variety": "Pinot Noir",
-                  "location": "Russian River, Sonoma ",
+                  "location": "Anderson Valley",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "223bfd29-94c6-401a-9523-0392558ac9a2",
@@ -1356,7 +1356,7 @@
                   }
                 }
               ],
-              "price": "16.75",
+              "price": "15.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1373,9 +1373,9 @@
               "name": "Red Blend Flight",
               "items": [
                 {
-                  "name": "Chappellet Mt. Cuveé",
-                  "price": "17.75",
-                  "variety": "Cabernet, Merlot, Cab Franc",
+                  "name": "Leviathan",
+                  "price": "14.75",
+                  "variety": "Cabernet, Petite Syrah, Merlot",
                   "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
@@ -1389,10 +1389,10 @@
                   }
                 },
                 {
-                  "name": "Ridge Three Valleys",
-                  "price": "13.75",
-                  "variety": "Zinfandel, Carignane, Petite Syrah",
-                  "location": "Sonoma",
+                  "name": "Chateau De Pez",
+                  "price": "22.75",
+                  "variety": "Cabernet, Merlot, Cab Franc",
+                  "location": "Bordeaux, France",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "b628c3de-925f-4788-bc39-21fe550b14d3",
@@ -1421,7 +1421,7 @@
                   }
                 }
               ],
-              "price": "16.75",
+              "price": "18.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1505,7 +1505,7 @@
                 {
                   "name": "Silver Oak",
                   "price": "24.75",
-                  "variety": "Cabernet ",
+                  "variety": "Cabernet",
                   "location": "Alexander Valley",
                   "glassSize": "8oz",
                   "toastLink": {
@@ -1521,7 +1521,7 @@
                 {
                   "name": "Duckhorn",
                   "price": "21.75",
-                  "variety": "Cabernet ",
+                  "variety": "Cabernet",
                   "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
@@ -1537,7 +1537,7 @@
                 {
                   "name": "Groth",
                   "price": "18.75",
-                  "variety": "Cabernet ",
+                  "variety": "Cabernet",
                   "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
@@ -1571,38 +1571,38 @@
         "specials": {
           "items": [
             {
-              "name": "Bricoleur Pinot Noir",
-              "glass": "19.75",
-              "notes": "Winery $65  ",
-              "bottle": "49.99",
+              "name": "Paul Hobbs Coomsville Cabernet",
+              "glass": "36.75",
+              "notes": "Winery $120 96pts Suckling",
+              "bottle": "99.99",
               "favorites": false
             },
             {
-              "name": "Ridge Three Valleys Red Blend",
-              "glass": "13.75",
-              "notes": "93pts James Suckling",
-              "bottle": "32.99",
+              "name": "Chateau De Pez Bordeaux",
+              "glass": "22.75",
+              "notes": "94pts Wine Spectator",
+              "bottle": "56.99",
               "favorites": false,
               "wineryPrice": 85
             },
             {
-              "name": "Martinelli Rosé",
-              "glass": "12.75",
-              "notes": "",
-              "bottle": "29.99"
+              "name": "Walt \"Blue Jay\" Pinot Noir",
+              "glass": "14.75",
+              "notes": "Winery $50",
+              "bottle": "34.99"
             },
             {
-              "name": "Courtier \"Rutherford\" Cabernet",
-              "glass": "12.75",
-              "notes": "",
-              "bottle": "29.99",
+              "name": "Roederer Estate Rosé",
+              "glass": "13.75",
+              "notes": "93pts Wine Spectator",
+              "bottle": "31.99",
               "wineryPrice": 45
             },
             {
-              "name": "Domaine Dupeuble Beaujolais ",
-              "glass": "8.75",
-              "notes": "",
-              "bottle": "19.99",
+              "name": "Hall Sauvignon Blanc",
+              "glass": "10.75",
+              "notes": "Winery $32",
+              "bottle": "24.99",
               "favorites": false
             }
           ]
@@ -2198,7 +2198,7 @@
               "description": "Argentina | Malbec"
             },
             {
-              "name": "Giesen 0% Alcohol ",
+              "name": "Giesen 0% Alcohol",
               "price": {
                 "glass": 5.75,
                 "bottle": 13.99
@@ -2217,7 +2217,7 @@
               "description": "New Zealand | Sauvignon Blanc"
             },
             {
-              "name": "Fritz Muller 0% Alcohol ",
+              "name": "Fritz Muller 0% Alcohol",
               "price": {
                 "glass": 7.75,
                 "bottle": 18.99
