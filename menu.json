@@ -11,12 +11,12 @@
           "name": "Craft Beers on Tap",
           "items": [
             {
-              "abv": "8.4%",
-              "ibu": "23",
-              "name": "Revision Reno As F*ck Hazy IPA",
+              "abv": "6.8%",
+              "ibu": "65",
+              "name": "Sierra Nevada Celebration Winter Ale",
               "local": true,
               "price": "7.25",
-              "brewery": "Sparks",
+              "brewery": "Chico",
               "toastLink": {
                 "id": "67bfc7c3-2a7e-4ae9-832e-f2f354b79693",
                 "name": "Revision Reno AS F*ck IPA",
@@ -79,12 +79,12 @@
               }
             },
             {
-              "abv": "6.5%",
-              "ibu": "92",
-              "name": "Russian River Blind Pig",
+              "abv": "7.2%",
+              "ibu": "65",
+              "name": "Sierra Nevada West Ghost IPA",
               "local": false,
-              "price": "8.25",
-              "brewery": "Sonoma",
+              "price": "6.25",
+              "brewery": "Chico",
               "toastLink": {
                 "id": "2cc42510-31b4-4078-a2af-452873e11aa9",
                 "name": "Russian River Happy Hops IPA",
@@ -999,7 +999,7 @@
                   }
                 },
                 {
-                  "name": "Tenuta Ponte Ianni",
+                  "name": "Tenuta Ponte Lanni",
                   "price": "9.75",
                   "variety": "Falanghina",
                   "location": "Italy",
@@ -1064,8 +1064,8 @@
                   }
                 },
                 {
-                  "name": "Ferrari Carano Tre Terre",
-                  "price": "10.75",
+                  "name": "Massican \"Hyde\"",
+                  "price": "13.75",
                   "variety": "Chardonnay",
                   "location": "Russian River",
                   "glassSize": "8oz",
@@ -1080,10 +1080,10 @@
                   }
                 },
                 {
-                  "name": "Frank Family",
-                  "price": "13.75",
+                  "name": "Ramey \"Fort Ross\"",
+                  "price": "18.75",
                   "variety": "Chardonnay",
-                  "location": "Napa",
+                  "location": "Sonoma",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "1be1535d-6aa6-4c0c-9cfa-fa1037a3bb2b",
@@ -1096,7 +1096,7 @@
                   }
                 }
               ],
-              "price": "11.75",
+              "price": "14.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1110,10 +1110,10 @@
               }
             },
             {
-              "name": "Cabernet Flight",
+              "name": "Napa Cabernet Flight",
               "items": [
                 {
-                  "name": "BACA",
+                  "name": "BV",
                   "price": "12.75",
                   "variety": "Cabernet",
                   "location": "Napa",
@@ -1145,10 +1145,10 @@
                   }
                 },
                 {
-                  "name": "DAOU Reserve",
-                  "price": "18.75",
+                  "name": "Faust",
+                  "price": "19.75",
                   "variety": "Cabernet",
-                  "location": "Paso Robles",
+                  "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "defeb5ea-b1fe-4c68-9612-e7722bb15abe",
@@ -1243,7 +1243,7 @@
               "name": "Bubbles Flight",
               "items": [
                 {
-                  "name": "Fratelli Cosmo",
+                  "name": "Tutela",
                   "price": "7.75",
                   "variety": "Prosecco",
                   "location": "Italy",
@@ -1373,10 +1373,10 @@
               "name": "Red Blend Flight",
               "items": [
                 {
-                  "name": "Leviathan",
-                  "price": "14.75",
-                  "variety": "Cabernet, Petite Syrah, Merlot",
-                  "location": "Napa",
+                  "name": "Troublemaker",
+                  "price": "6.75",
+                  "variety": "Syrah, Petite Syrah, Grenache",
+                  "location": "Paso Robles",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "96864ba9-05d9-4b27-8150-bdcab1cdfffd",
@@ -1389,10 +1389,10 @@
                   }
                 },
                 {
-                  "name": "Chateau De Pez",
-                  "price": "22.75",
-                  "variety": "Cabernet, Merlot, Cab Franc",
-                  "location": "Bordeaux, France",
+                  "name": "Intentu",
+                  "price": "19.75",
+                  "variety": "Grenache, Boval",
+                  "location": "Italy",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "b628c3de-925f-4788-bc39-21fe550b14d3",
@@ -1405,10 +1405,10 @@
                   }
                 },
                 {
-                  "name": "Istentu",
-                  "price": "19.75",
-                  "variety": "Grenache, Boval",
-                  "location": "Italy",
+                  "name": "Lewis \"Big Blend\"",
+                  "price": "24.75",
+                  "variety": "Syrah, Merlot, Cabernet",
+                  "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "99429fd2-71a2-46ec-97c8-42321eaea6fd",
@@ -1421,7 +1421,7 @@
                   }
                 }
               ],
-              "price": "18.75",
+              "price": "17.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1438,10 +1438,10 @@
               "name": "Red Variety Flight",
               "items": [
                 {
-                  "name": "Domaine Dupeuble",
-                  "price": "8.75",
-                  "variety": "Gamay",
-                  "location": "Beaujolais, France",
+                  "name": "Duckhorn",
+                  "price": "16.75",
+                  "variety": "Merlot",
+                  "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "47377e05-6b29-4ecc-b4ef-051eb8324520",
@@ -1503,10 +1503,10 @@
               "name": "Premium Cabernet Flight",
               "items": [
                 {
-                  "name": "Silver Oak",
-                  "price": "24.75",
+                  "name": "Paul Hobbs Coomsville Cabernet",
+                  "price": "36.75",
                   "variety": "Cabernet",
-                  "location": "Alexander Valley",
+                  "location": "Napa",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "92c3bfdc-7d43-4a41-8a59-e058aa49af6b",
@@ -1535,8 +1535,8 @@
                   }
                 },
                 {
-                  "name": "Groth",
-                  "price": "18.75",
+                  "name": "Collateral",
+                  "price": "24.75",
                   "variety": "Cabernet",
                   "location": "Napa",
                   "glassSize": "8oz",
@@ -1551,7 +1551,7 @@
                   }
                 }
               ],
-              "price": "21.75",
+              "price": "26.75",
               "featured": true,
               "favorites": false,
               "toastLink": {
@@ -1571,17 +1571,17 @@
         "specials": {
           "items": [
             {
-              "name": "Paul Hobbs Coomsville Cabernet",
-              "glass": "36.75",
-              "notes": "Winery $120 96pts Suckling",
-              "bottle": "99.99",
+              "name": "Massican Hyde Chardonnay",
+              "glass": "13.75",
+              "notes": "Winery $60  93pts Wine Spectator",
+              "bottle": "29.99",
               "favorites": false
             },
             {
-              "name": "Chateau De Pez Bordeaux",
-              "glass": "22.75",
-              "notes": "94pts Wine Spectator",
-              "bottle": "56.99",
+              "name": "Duckhorn Merlot",
+              "glass": "16.75",
+              "notes": "Winery $60",
+              "bottle": "39.99",
               "favorites": false,
               "wineryPrice": 85
             },
@@ -1592,17 +1592,17 @@
               "bottle": "34.99"
             },
             {
-              "name": "Roederer Estate Rosé",
-              "glass": "13.75",
-              "notes": "93pts Wine Spectator",
-              "bottle": "31.99",
+              "name": "Lewis \"Big Blend\"",
+              "glass": "24.75",
+              "notes": "Winery $83",
+              "bottle": "59.99",
               "wineryPrice": 45
             },
             {
-              "name": "Hall Sauvignon Blanc",
-              "glass": "10.75",
-              "notes": "Winery $32",
-              "bottle": "24.99",
+              "name": "Tutela Prosecco",
+              "glass": "7.75",
+              "notes": "",
+              "bottle": "15.99",
               "favorites": false
             }
           ]
@@ -2002,8 +2002,8 @@
               "name": "Whispering Vine",
               "price": {
                 "sale": false,
-                "glass": 7.75,
-                "bottle": 16.99
+                "glass": 9.75,
+                "bottle": 21.99
               },
               "toastLinks": {
                 "glass": {
@@ -2019,11 +2019,11 @@
               "description": "Oregon | Rosé"
             },
             {
-              "name": "Whispering Vine",
+              "name": "Merryvale",
               "price": {
                 "sale": false,
                 "glass": 8.75,
-                "bottle": 18.99
+                "bottle": 19.99
               },
               "toastLinks": {
                 "glass": {
@@ -2036,7 +2036,7 @@
                   "multiLocationId": "1600000002122319331"
                 }
               },
-              "description": "Oregon | Pinot Noir"
+              "description": "Sonoma | Pinot Noir"
             },
             {
               "name": "Aubaine",
@@ -2118,11 +2118,11 @@
               "description": "Napa | Cabernet"
             },
             {
-              "name": "Unshackled By Prisoner Wine Co.",
+              "name": "Leviathan",
               "price": {
                 "sale": false,
-                "glass": 8.75,
-                "bottle": 19.99
+                "glass": 14.75,
+                "bottle": 34.99
               },
               "toastLinks": {
                 "glass": {
@@ -2135,7 +2135,7 @@
                   "multiLocationId": "1600000002123042023"
                 }
               },
-              "description": "California | Zin, Malbec, Syrah"
+              "description": "Napa | Cab, Petite Syrah, Merlot"
             },
             {
               "name": "La Quercia",
