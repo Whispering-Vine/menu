@@ -14,7 +14,7 @@
               "abv": "6.8%",
               "ibu": "65",
               "name": "Sierra Nevada Celebration Winter Ale",
-              "local": true,
+              "local": false,
               "price": "7.25",
               "brewery": "Chico",
               "toastLink": {
