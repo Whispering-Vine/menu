@@ -115,10 +115,10 @@
             }
           },
           {
-            "price": 13.75,
+            "price": 16.75,
             "style": "Pinot Noir",
-            "region": "Oregon",
-            "producer": "Prince Hill",
+            "region": "Russian River",
+            "producer": "Twomey",
             "toastLink": {
               "id": "7c7200db-ca75-4373-b7d0-3d6a010b4bb2",
               "name": "Flowers Pinot Noir 8oz",
@@ -249,9 +249,9 @@
             "name": "Bubbles Flight",
             "items": [
               {
-                "wine": "Juve & Camps Grand Reserva",
-                "region": "Cava, Spain",
-                "varietal": "Brut Nature",
+                "wine": "Madaudo Nerello Mascalese",
+                "region": "Italy",
+                "varietal": "Spumante Brut",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "34677efd-619d-4b1e-b2a2-9969262a069d",
@@ -265,7 +265,7 @@
                 "glassPrice": 8.75
               },
               {
-                "wine": "Veuve Forny & Fils",
+                "wine": "Lanson",
                 "region": "Champagne, France",
                 "varietal": "Brut",
                 "glassSize": "8oz",
@@ -278,12 +278,12 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 17.75
+                "glassPrice": 21.75
               },
               {
-                "wine": "Roederer Estate",
-                "region": "Anderson Valley",
-                "varietal": "Brut Rose",
+                "wine": "Lytle Barnett",
+                "region": "Oregon",
+                "varietal": "Brut",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "718dc835-941f-44a5-86c4-4f057030d72a",
@@ -294,7 +294,7 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 13.75
+                "glassPrice": 15.75
               }
             ],
             "toastLink": {
@@ -306,27 +306,11 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 13.75
+            "flightPrice": 14.75
           },
           {
             "name": "White Variety Flight",
             "items": [
-              {
-                "wine": "Potzinger",
-                "region": "Austria",
-                "varietal": "Pinot Blanc",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "1a7ad69a-67a5-4214-977f-2120807281fd",
-                  "name": "FH WV 2",
-                  "price": 9.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 11.75
-              },
               {
                 "wine": "Hall",
                 "region": "Napa",
@@ -344,14 +328,30 @@
                 "glassPrice": 11.75
               },
               {
-                "wine": "Aperture",
-                "region": "California",
-                "varietal": "Chenin Blanc",
+                "wine": "Cirelli",
+                "region": "Italy",
+                "varietal": "Orange",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "40ed236c-3399-4dde-89fb-4bc230b87068",
                   "name": "FH WV 3",
                   "price": 14.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
+                "glassPrice": 12.75
+              },
+              {
+                "wine": "Pascal Janvier Jasnieres",
+                "region": "France",
+                "varietal": "Chenin Blanc",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "1a7ad69a-67a5-4214-977f-2120807281fd",
+                  "name": "FH WV 2",
+                  "price": 9.75,
                   "categoryPath": "Glasses",
                   "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
                   "locationName": null,
@@ -375,8 +375,24 @@
             "name": "Chardonnay Flight",
             "items": [
               {
-                "wine": "La Soeur Cadette Bourgogne Blanc",
-                "region": "France",
+                "wine": "Massican “Hyde”",
+                "region": "Napa",
+                "varietal": "Chardonnay",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "8dbd5bc5-fc88-4691-b061-69d3caabf671",
+                  "name": "FH Chard 1",
+                  "price": 12.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
+                "glassPrice": 13.75
+              },
+              {
+                "wine": "Walt",
+                "region": "Sonoma Coast",
                 "varietal": "Chardonnay",
                 "glassSize": "8oz",
                 "toastLink": {
@@ -388,33 +404,17 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 11.75
+                "glassPrice": 13.75
               },
               {
-                "wine": "Ramey",
-                "region": "Russian River",
+                "wine": "Peju",
+                "region": "Napa",
                 "varietal": "Chardonnay",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "1a00dc00-fc0a-48c0-bbeb-5fc040c8a34b",
                   "name": "FH Chard 3",
                   "price": 19.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 19.75
-              },
-              {
-                "wine": "Massican “Hyde”",
-                "region": "Napa",
-                "varietal": "Chardonnay",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "8dbd5bc5-fc88-4691-b061-69d3caabf671",
-                  "name": "FH Chard 1",
-                  "price": 12.75,
                   "categoryPath": "Glasses",
                   "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
                   "locationName": null,
@@ -432,14 +432,14 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 15.75
+            "flightPrice": 13.75
           },
           {
             "name": "Pinot Noir Flight",
             "items": [
               {
-                "wine": "Aubaine “Joie”",
-                "region": "Eola-Amity",
+                "wine": "Alexana Mosaic",
+                "region": "Dundee Hills",
                 "varietal": "Pinot Noir",
                 "glassSize": "8oz",
                 "toastLink": {
@@ -451,7 +451,7 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 17.75
+                "glassPrice": 19.75
               },
               {
                 "wine": "Dutton Goldfield",
@@ -470,8 +470,8 @@
                 "glassPrice": 13.75
               },
               {
-                "wine": "Walt Blue Jay",
-                "region": "Anderson Valley",
+                "wine": "Invivo SJP",
+                "region": "Marlborough",
                 "varietal": "Pinot Noir",
                 "glassSize": "8oz",
                 "toastLink": {
@@ -483,7 +483,7 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 15.75
+                "glassPrice": 13.75
               }
             ],
             "toastLink": {
@@ -501,22 +501,6 @@
             "name": "Red Variety Flight",
             "items": [
               {
-                "wine": "Truchard",
-                "region": "Carneros",
-                "varietal": "Syrah",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "8b9bc508-f99a-4adf-87c4-9c62003dea21",
-                  "name": "FH RV 2",
-                  "price": 10.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 11.75
-              },
-              {
                 "wine": "Advice From John by Orin Swift",
                 "region": "California",
                 "varietal": "Merlot",
@@ -533,9 +517,9 @@
                 "glassPrice": 17.75
               },
               {
-                "wine": "Tobin James Ballistic",
+                "wine": "Right Hand Man",
                 "region": "Paso Robles",
-                "varietal": "Zinfandel",
+                "varietal": "Syrah",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "180119a8-ab0d-4ba7-9fd7-8e909202ff3b",
@@ -546,7 +530,23 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 9.75
+                "glassPrice": 11.75
+              },
+              {
+                "wine": "Zolo",
+                "region": "Argentina",
+                "varietal": "Cabernet Franc",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "8b9bc508-f99a-4adf-87c4-9c62003dea21",
+                  "name": "FH RV 2",
+                  "price": 10.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
+                "glassPrice": 7.75
               }
             ],
             "toastLink": {
@@ -558,47 +558,15 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 12.75
+            "flightPrice": 11.75
           },
           {
             "name": "Red Blend Flight",
             "items": [
               {
-                "wine": "Decoy",
-                "region": "California",
-                "varietal": "Merlot-Zin-Cab Sauv",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "4455eed5-1fc8-4525-a493-8997935021dc",
-                  "name": "FH RB 2",
-                  "price": 18.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 9.75
-              },
-              {
-                "wine": "BV Tapestry",
-                "region": "Napa Valley",
-                "varietal": "Meritage Blend",
-                "glassSize": "8oz",
-                "toastLink": {
-                  "id": "7b6f95f7-9925-4099-899b-b2e6d374f06e",
-                  "name": "FH RB 3",
-                  "price": 15.75,
-                  "categoryPath": "Glasses",
-                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                  "locationName": null,
-                  "multiLocationId": null
-                },
-                "glassPrice": 19.75
-              },
-              {
-                "wine": "Lewis Big Blend",
-                "region": "Napa Valley",
-                "varietal": "Syrah-based blend",
+                "wine": "Il Bruciato",
+                "region": "Bolgheri , Italy",
+                "varietal": "Sangiovese based blend",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "f9d5aa06-8849-4f84-900a-55721415ce19",
@@ -609,7 +577,39 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
+                "glassPrice": 15.75
+              },
+              {
+                "wine": "BV Tapestry",
+                "region": "Napa Valley",
+                "varietal": "Bordeaux Blend",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "4455eed5-1fc8-4525-a493-8997935021dc",
+                  "name": "FH RB 2",
+                  "price": 18.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
                 "glassPrice": 18.75
+              },
+              {
+                "wine": "Eruption",
+                "region": "High Valley, Cali.",
+                "varietal": "Petite Sirah Blend",
+                "glassSize": "8oz",
+                "toastLink": {
+                  "id": "7b6f95f7-9925-4099-899b-b2e6d374f06e",
+                  "name": "FH RB 3",
+                  "price": 15.75,
+                  "categoryPath": "Glasses",
+                  "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                  "locationName": null,
+                  "multiLocationId": null
+                },
+                "glassPrice": 9.75
               }
             ],
             "toastLink": {
@@ -621,15 +621,15 @@
               "locationName": null,
               "multiLocationId": null
             },
-            "flightPrice": 15.75
+            "flightPrice": 14.75
           },
           {
-            "name": "International Red Flight",
+            "name": "Trip Through France Flight",
             "items": [
               {
-                "wine": "",
-                "region": "Bierzo, Spain",
-                "varietal": "Mencia",
+                "wine": "Chateau Thivin",
+                "region": "Brouilly",
+                "varietal": "Gamay",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "c01f81e0-9880-4a3d-b7a9-017fb9fa461a",
@@ -640,12 +640,12 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 10.75
+                "glassPrice": 9.75
               },
               {
-                "wine": "Loggia",
-                "region": "Italy",
-                "varietal": "Aglianico",
+                "wine": "Megaphone by Vieux Telegraphe",
+                "region": "Ventoux",
+                "varietal": "Grenache- Syrah Blend",
                 "glassSize": "8oz",
                 "toastLink": {
                   "id": "df3bd0d1-34d4-4b67-b9f7-d7ca030e5f4f",
@@ -656,11 +656,11 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 10.75
+                "glassPrice": 12.75
               },
               {
                 "wine": "Chateau de Pez",
-                "region": "Bordeaux, France",
+                "region": "Bordeaux",
                 "varietal": "Cabernet/Merlot Blend",
                 "glassSize": "8oz",
                 "toastLink": {
@@ -690,8 +690,8 @@
             "name": "Cabernet Sauvignon Flight",
             "items": [
               {
-                "wine": "Obsidian",
-                "region": "Red Hills, Calif.",
+                "wine": "Details by Sinegal",
+                "region": "Sonoma County",
                 "varietal": "Cabernet",
                 "glassSize": "8oz",
                 "toastLink": {
@@ -706,8 +706,8 @@
                 "glassPrice": 17.75
               },
               {
-                "wine": "Diamonds in Space",
-                "region": "California",
+                "wine": "BV",
+                "region": "Napa Valley",
                 "varietal": "Cabernet",
                 "glassSize": "8oz",
                 "toastLink": {
@@ -719,10 +719,10 @@
                   "locationName": null,
                   "multiLocationId": null
                 },
-                "glassPrice": 11.75
+                "glassPrice": 13.75
               },
               {
-                "wine": "Bella Union",
+                "wine": "Nurseryman",
                 "region": "Napa Valley",
                 "varietal": "Cabernet",
                 "glassSize": "8oz",
@@ -760,7 +760,7 @@
           "items": [
             {
               "name": "Vine Manhattan",
-              "price": 14,
+              "price": 13,
               "serve": "Up",
               "toastLink": {
                 "id": "5df11b72-1130-4235-a061-0a4053e7f300",
@@ -775,7 +775,7 @@
             },
             {
               "name": "Blue Cheese Stuffed Dirty Martini",
-              "price": 14,
+              "price": 11,
               "serve": "Up",
               "toastLink": {
                 "id": "e9ad258c-fa3d-4df9-be41-2b0af49b36cf",
@@ -790,7 +790,7 @@
             },
             {
               "name": "Vine Old Fashioned",
-              "price": 14,
+              "price": 13,
               "serve": "Clear Ice Co Clear Cube",
               "toastLink": {
                 "id": "b4fb9178-43d4-424b-96b3-6dffeb8f4d27",
@@ -805,7 +805,7 @@
             },
             {
               "name": "Can't Beat A Classic Marg",
-              "price": 14,
+              "price": 12,
               "serve": "Rocks & Salt",
               "toastLink": {
                 "id": "fc307e17-7ba5-44d5-9f28-24b1bce74703",
@@ -902,7 +902,7 @@
             },
             {
               "name": "N/A Desert Sunset",
-              "price": 14,
+              "price": 13,
               "serve": "Rocks",
               "toastLink": {
                 "id": "5a97176f-0db1-4458-977c-8db4b8aac08d",
@@ -913,7 +913,13 @@
                 "locationName": null,
                 "multiLocationId": null
               },
-              "ingredients": "Lyres agave blanco N/A | lime juice | grapefruit soda | Tajin rim by request"
+              "ingredients": "Lyre’s agave blanco N/A | lime juice | grapefruit soda | Tajin rim by request"
+            },
+            {
+              "name": "N/A French 75",
+              "price": 13,
+              "serve": "Up",
+              "ingredients": "Lyre’s gin | lime juice and simple syrup | topped with N/A sparkling wine"
             }
           ],
           "title": "Seasonal Cocktails"
@@ -952,10 +958,10 @@
             }
           },
           {
-            "beer": "IPA",
+            "beer": "Double Hazy IPA",
             "local": false,
-            "price": 7.25,
-            "brewery": "Revision",
+            "price": 8.25,
+            "brewery": "Paperback Bunny With a Chainsaw",
             "toastLink": {
               "id": "7f15fcb7-c19d-45a2-acd4-d7d7481312b5",
               "name": "Revision IPA",
@@ -1024,7 +1030,7 @@
           },
           {
             "beer": "IPA",
-            "price": 6.25,
+            "price": 7.25,
             "brewery": "Russian River Happy Hops",
             "toastLink": {
               "id": "b33de73e-5ab7-4978-b894-05815aa18431",
@@ -1074,21 +1080,17 @@
               }
             },
             {
-              "name": "Can of Peanuts",
-              "price": 11,
-              "toastLink": {
-                "id": "50a92c91-978c-4b50-b789-711d81a75f14",
-                "name": "Peanuts",
-                "price": 10.99,
-                "categoryPath": "Basic",
-                "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
-                "locationName": null,
-                "multiLocationId": null
-              }
-            },
-            {
               "name": "San Carlo Potato Chips",
-              "price": 4.5
+              "price": 4.5,
+              "toastLink": {
+                "id": "5c353cc2-6c7e-4033-b2b0-3ee2b37227f5",
+                "name": "San Carlo Potato Chips",
+                "price": 4.5,
+                "categoryPath": "Basic > Basic",
+                "locationGuid": "ae72c70c-b39a-4292-b669-2b9555797bd5",
+                "locationName": "Whispering Vine Wine Co. - South Creek",
+                "multiLocationId": "1600000007475776210"
+              }
             },
             {
               "name": "Pub Mix",
@@ -1142,7 +1144,7 @@
               }
             },
             {
-              "meta": "IPA",
+              "meta": "Golden",
               "name": "Russian River Damnation Pilsner",
               "price": 5.99,
               "toastLink": {
@@ -1156,14 +1158,14 @@
               }
             },
             {
-              "meta": "Hard Cider",
-              "name": "Blake’s Blood Orange & Cranberry",
-              "price": 4.99
-            },
-            {
               "meta": "Double IPA",
               "name": "Russian River Pliny the Elder",
               "price": 5.99
+            },
+            {
+              "meta": "Hard Cider",
+              "name": "Blake’s Blood Orange & Cranberry",
+              "price": 4.99
             }
           ],
           "title": "Bottled Beers"
