@@ -94,6 +94,7 @@ function summarizeResult(payload) {
   }
 
   for (const item of payload.results ?? []) {
+    if (item.warning) console.warn(`::warning::${item.warning}`);
     if (item.preservedAlias) console.log(`- Preserved Toast name: ${item.preservedAlias}`);
   }
 
@@ -139,7 +140,23 @@ function describeMetadataEvidence(before, after) {
   return `Toast menu publication time unchanged (${after.lastUpdated}). This does not prove a publish failed (a publish with no menu changes leaves it unchanged) or succeeded.`;
 }
 
-async function publishChanges(adminBaseUrl, headers) {
+async function verifyLiveChanges(adminBaseUrl, headers, checks) {
+  if (!Array.isArray(checks) || !checks.length) return false;
+  const url = new URL("/api/toast/menu/verify-publication", adminBaseUrl);
+  url.searchParams.set("locationGuid", LOCATION_GUID);
+  try {
+    const response = await fetch(url, {
+      method: "POST", headers, body: JSON.stringify(checks), signal: AbortSignal.timeout(20000),
+    });
+    if (!response.ok) return false;
+    const result = await response.json();
+    return result.verified === true && result.locationGuid === LOCATION_GUID && result.count === checks.length;
+  } catch {
+    return false;
+  }
+}
+
+async function publishChanges(adminBaseUrl, headers, checks) {
   console.log(`\nPublishing ${LOCATION_LABEL} Toast config changes...`);
 
   const metadataBefore = await readMenuPublishMetadata(adminBaseUrl, headers);
@@ -183,9 +200,13 @@ async function publishChanges(adminBaseUrl, headers) {
   }
 
   if (unconfirmed.length > 0) {
-    // The publish request was sent but Toast's response did not confirm it.
-    // Never log the raw response (it may carry sensitive data) and never retry
-    // automatically: verify the Toast config changes page by hand.
+    // Read only. Never repeat the publish, including after a timeout.
+    if (unconfirmed.length === 1 && unconfirmed[0].locationGuid === LOCATION_GUID &&
+        !failed.length && !skipped.length && !published.length &&
+        await verifyLiveChanges(adminBaseUrl, headers, checks)) {
+      console.log(`Verified ${checks.length} linked item(s) on the live ${LOCATION_LABEL} Toast menu.`);
+      return;
+    }
     unconfirmed.forEach((result) => {
       console.error(
         `- ${result.restaurantName ?? LOCATION_LABEL}: publish outcome UNCONFIRMED (Toast response did not confirm success).`
@@ -292,7 +313,7 @@ async function main() {
     process.exit(1);
   }
 
-  await publishChanges(adminBaseUrl, authHeaders);
+  await publishChanges(adminBaseUrl, authHeaders, forcePublish ? undefined : payload.publicationChecks);
 }
 
 main().catch((error) => {

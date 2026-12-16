@@ -8,7 +8,7 @@ const run = promisify(execFile);
 const locationGuid = "ae72c70c-b39a-4292-b669-2b9555797bd5";
 const ref = "a".repeat(40);
 
-async function runSync({ dryRun = false, unchanged = false, unconfirmed = false, alreadyStaged = false, explicitPublish = false } = {}) {
+async function runSync({ dryRun = false, unchanged = false, unconfirmed = false, alreadyStaged = false, explicitPublish = false, verify = false, checks = false } = {}) {
   const calls: Array<{ path: string; body: unknown }> = [];
   const server = createServer(async (request, response) => {
     const parts: Buffer[] = [];
@@ -20,8 +20,10 @@ async function runSync({ dryRun = false, unchanged = false, unconfirmed = false,
       ? unchanged ? { publishedMenuRef: ref, unchanged: true } : {
         publishedMenuRef: ref, applied: !dryRun, dryRun,
         publishRequired: alreadyStaged,
+        publicationChecks: checks ? [{ id: "item", name: "New" }] : undefined,
         updated: dryRun || alreadyStaged ? [] : [{ name: "Old", nextName: "New", currentPrice: 14, nextPrice: 14 }],
       }
+      : path.startsWith("/api/toast/menu/verify-publication") ? { verified: verify, count: 1, locationGuid }
       : path.startsWith("/api/toast/menu/publish-metadata")
         ? { lastUpdated: "2026-12-02T19:30:00Z" }
         : unconfirmed ? { unconfirmed: [{ locationGuid }] } : { published: [{ locationGuid }] };
@@ -46,7 +48,7 @@ async function runSync({ dryRun = false, unchanged = false, unconfirmed = false,
         TOAST_PRICE_SYNC_METADATA_DELAY_MS: "0",
       },
     });
-    if (unconfirmed) await assert.rejects(execution, /unconfirmed/i);
+    if (unconfirmed && !verify) await assert.rejects(execution, /unconfirmed/i);
     else await execution;
     return calls;
   } finally {
@@ -86,4 +88,15 @@ test("an explicit website republish sends the requested location through reconci
   const calls = await runSync({ alreadyStaged: true, explicitPublish: true });
   assert.deepEqual(calls[0]?.body, { apply: true, publishedMenu: { ref, changedOnly: false } });
   assert.equal(calls.filter(({ path }) => path === "/api/toast/publish").length, 1);
+});
+
+test("an ambiguous response can be resolved only by verifying live items, without a second publish", async () => {
+  for (const verify of [true, false]) {
+    const calls = await runSync({ unconfirmed: true, verify, checks: true });
+    assert.equal(calls.filter(({ path }) => path === "/api/toast/publish").length, 1);
+    assert.deepEqual(calls.at(-1), {
+      path: `/api/toast/menu/verify-publication?locationGuid=${locationGuid}`,
+      body: [{ id: "item", name: "New" }],
+    });
+  }
 });

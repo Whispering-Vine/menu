@@ -12,7 +12,7 @@ Pushes to `main`, manual runs, and the Sunday schedule generate and validate six
 
 After a successful website publish from `main`, the workflow syncs and publishes changed linked items for Fourth Street and South Creek. It uses the exact public menu revision. A linked item name or POS label that followed the previous menu name follows the new one. Toast keeps custom names and labels.
 
-The weekly Toast jobs reconcile the live website menus. Use `dry_run` on either manual Toast workflow to preview changes. A failed or unconfirmed Toast publish is visible in the job log and needs review in Toast before another publish attempt.
+The weekly Toast jobs reconcile the live website menus. Use `dry_run` on either manual Toast workflow to preview changes. When Toast does not confirm publication, the job checks the changed names and prices on the live menu. A failed or still unconfirmed publish needs review in Toast before another attempt. The job never repeats the publish automatically.
 
 ## Editing and design
 
