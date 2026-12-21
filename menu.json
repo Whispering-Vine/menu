@@ -189,9 +189,9 @@
               "brewery": "Ireland"
             },
             {
-              "abv": "4.9%",
-              "ibu": "28",
-              "name": "Pigeon Head Pilsner",
+              "abv": "8.4%",
+              "ibu": "23",
+              "name": "Revision Reno As F**K",
               "local": true,
               "price": "7.25",
               "brewery": "Reno"
@@ -274,10 +274,10 @@
           "notes": "Check out our front fridge for Russian River Brewing Co bottles. While supplies last."
         },
         "whiskey-flight": {
-          "price": "$14.75 for the flight / $13.75 for One 3oz. Glass",
+          "price": "$19.75 for the flight / $13.75 for One 3oz. Glass",
           "title": "Broadbent Madeira",
-          "caption": "Flight of Three 1oz. Pours",
-          "description": "Broadbent Boal 10 Year\nBroadbent Sercial 10 Year\nBroadbent Verdelho 10 Year"
+          "caption": "Flight of Four 1oz. Pours",
+          "description": "Broadbent Boal 10 Year\nBroadbent Sercial 10 Year\nBroadbent Verdelho 10 Year\nBroadbent Malmsey 10 Year"
         }
       }
     },
@@ -1194,10 +1194,10 @@
                   }
                 },
                 {
-                  "name": "Antiogue",
-                  "price": "14.75",
-                  "variety": "Red Blend",
-                  "location": "Sardinia, Italy",
+                  "name": "Sicilia Illustrated",
+                  "price": "12.75",
+                  "variety": "Nerello Mascalese",
+                  "location": "Sicily, Italy",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "29be4a8d-089c-4be7-95b3-af556cdc1c8c",
@@ -1275,10 +1275,10 @@
                   }
                 },
                 {
-                  "name": "Roederer Estate",
-                  "price": "13.75",
-                  "variety": "Brut Rosé",
-                  "location": "Anderson Valley",
+                  "name": "Perrier Jouet",
+                  "price": "18.75",
+                  "variety": "Brut",
+                  "location": "Champagne, France",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "cbf3b195-ea50-40e4-8530-d32d3dc419c8",
@@ -1291,7 +1291,7 @@
                   }
                 }
               ],
-              "price": "13.75",
+              "price": "15.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1733,9 +1733,9 @@
               "description": "High West Bourbon | Smoked Pecan-Thyme Maple Syrup | Angostura | Liquid Smoke Rinsed Glass"
             },
             {
-              "name": "PRECURSOR",
+              "name": "CHURCHILL HOT TODDY",
               "price": "14",
-              "serving": "On the Rocks",
+              "serving": "Served Hot",
               "featured": false,
               "toastLink": {
                 "id": "71dae21b-30ab-4fe1-89a1-37c048a72cad",
@@ -1746,7 +1746,7 @@
                 "locationName": "Whispering Vine Wine Co. - 4th Street",
                 "multiLocationId": null
               },
-              "description": "Reposado Tequila | Lime Juice | Golden Kiwi-Persimmon Agave | Habañero Bitters | Tajin Rim"
+              "description": "Frey Ranch Bourbon | Sage Honey | Lemon Juice | Angostura Bitters"
             },
             {
               "name": "NUTTER BUTTER",
@@ -1765,9 +1765,9 @@
               "description": "Screwball Peanut Butter Whiskey | Horchata Liqueur | Coffee | Averna | Chocolate Bitters"
             },
             {
-              "name": "WV PSL MARTINI",
+              "name": "ROSEMARY POMEGRANATE MARGARITA",
               "price": "14",
-              "serving": "Served Hot or Cold",
+              "serving": "On the Rocks",
               "featured": false,
               "toastLink": {
                 "id": "ab68977d-71c6-46cf-a95b-a35d8cd1344e",
@@ -1778,7 +1778,7 @@
                 "locationName": "Whispering Vine Wine Co. - 4th Street",
                 "multiLocationId": null
               },
-              "description": "Vanilla Vodka | Coffee | Horchata Liqueur | Pumpkin Spice Syrup | Hazelnut Liqueur | Cinnamon-Cardamom Whipped Cream Optional"
+              "description": "Corazón Blanco Tequila | Cointreau | Lime Juice | Pomegranate Juice | Rosemary Simple Syrup | Rosemary Stem| Salted Rim"
             },
             {
               "name": "GRAPEFRUIT LAVENDER GIMLET",
@@ -1813,9 +1813,9 @@
               "description": "Pear Infused Vodka | Lemon Juice |  Ginger Beer"
             },
             {
-              "name": "PAINKILLER PUNCH",
+              "name": "CARMENCITA",
               "price": "14",
-              "serving": "On the Rocks with Grated Nutmeg",
+              "serving": "On a Large Clear Cube",
               "featured": false,
               "toastLink": {
                 "id": "b77fbe05-8452-4636-9f6d-611cf6ba6b3d",
@@ -1826,7 +1826,7 @@
                 "locationName": "Whispering Vine Wine Co. - 4th Street",
                 "multiLocationId": null
               },
-              "description": "Chairman's Reserve Spiced Rum | Pineapple Juice | Creme de Coconut | Orange Juice"
+              "description": "Pisco | Dry Curaçao | Grapefruit Juice | Lemon Juice | Winter-Spiced Syrup | Fee Foam | Float of WV Cab"
             },
             {
               "name": "VINE & SPICE BLOODY MARY",
@@ -2002,8 +2002,8 @@
               "name": "Whispering Vine",
               "price": {
                 "sale": false,
-                "glass": 9.75,
-                "bottle": 21.99
+                "glass": 7.75,
+                "bottle": 16.99
               },
               "toastLinks": {
                 "glass": {
@@ -2019,11 +2019,11 @@
               "description": "Oregon | Rosé"
             },
             {
-              "name": "Merryvale",
+              "name": "The Calling",
               "price": {
                 "sale": false,
-                "glass": 8.75,
-                "bottle": 19.99
+                "glass": 12.75,
+                "bottle": 29.99
               },
               "toastLinks": {
                 "glass": {
@@ -2036,7 +2036,7 @@
                   "multiLocationId": "1600000002122319331"
                 }
               },
-              "description": "Sonoma | Pinot Noir"
+              "description": "Russian River | Pinot Noir"
             },
             {
               "name": "Aubaine",
