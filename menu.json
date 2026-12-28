@@ -96,9 +96,9 @@
               }
             },
             {
-              "abv": "5.3%",
-              "ibu": "50",
-              "name": "Russian River STS Pilsner",
+              "abv": "7.0%",
+              "ibu": "NA",
+              "name": "Russian River Mind Circus Hazy IPA",
               "local": false,
               "price": "7.25",
               "brewery": "Sonoma",
@@ -186,7 +186,16 @@
               "name": "Guinness",
               "local": false,
               "price": "7.25",
-              "brewery": "Ireland"
+              "brewery": "Ireland",
+              "toastLink": {
+                "id": "cdf09d7d-0310-4e38-b738-767dc4537d0d",
+                "name": "Guinness",
+                "price": 7.25,
+                "categoryPath": "Beer > Draft",
+                "locationGuid": "40e0ade6-a5d8-4041-bca5-40f8604d3a49",
+                "locationName": "Whispering Vine Wine Co. - 4th Street",
+                "multiLocationId": "1600000001860760737"
+              }
             },
             {
               "abv": "8.4%",
@@ -194,7 +203,16 @@
               "name": "Revision Reno As F**K",
               "local": true,
               "price": "7.25",
-              "brewery": "Reno"
+              "brewery": "Reno",
+              "toastLink": {
+                "id": "6d1e66b1-9ac2-4f3d-a913-99a90f8029a5",
+                "name": "Revision Reno As F**K",
+                "price": 7.25,
+                "categoryPath": "Beer > Draft",
+                "locationGuid": "40e0ade6-a5d8-4041-bca5-40f8604d3a49",
+                "locationName": "Whispering Vine Wine Co. - 4th Street",
+                "multiLocationId": "1600000007783571773"
+              }
             }
           ]
         },
@@ -999,10 +1017,10 @@
                   }
                 },
                 {
-                  "name": "Tenuta Ponte Lanni",
-                  "price": "9.75",
-                  "variety": "Falanghina",
-                  "location": "Italy",
+                  "name": "La Caña",
+                  "price": "10.75",
+                  "variety": "Albariño",
+                  "location": "Spain",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "12bd1729-8904-4b1e-adc6-e5b8fdd43b2e",
@@ -1178,10 +1196,10 @@
               "name": "Italian Red Flight",
               "items": [
                 {
-                  "name": "Indolente Riserva",
-                  "price": "13.75",
-                  "variety": "Grenache",
-                  "location": "Sardinia, Italy",
+                  "name": "Nini Palama",
+                  "price": "12.75",
+                  "variety": "Susmaniello",
+                  "location": "Salento, Italy",
                   "glassSize": "8oz",
                   "toastLink": {
                     "id": "d16cda06-e1de-434b-9954-5cc0c2e9b3ca",
@@ -1226,7 +1244,7 @@
                   }
                 }
               ],
-              "price": "13.75",
+              "price": "12.75",
               "featured": false,
               "favorites": false,
               "toastLink": {
@@ -1859,6 +1877,14 @@
                 "multiLocationId": null
               },
               "description": "Cranberry Vodka | Limoncello | Sparkling Wine | Soda Water"
+            },
+            {
+              "name": "",
+              "price": "",
+              "serving": "",
+              "featured": false,
+              "favorites": false,
+              "description": ""
             }
           ]
         }
